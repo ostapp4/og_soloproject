@@ -1,0 +1,76 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Looking for ways to speed up your queries, or scale easily with your serverless or edge functions?
+// Try Prisma Accelerate: https://pris.ly/cli/accelerate-init
+
+generator client {
+  provider = "prisma-client-js"
+  output   = "../generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Comment {
+  id        Int      @id @default(autoincrement())
+  newsId    Int
+  author    String
+  text      String
+  createdAt DateTime @default(now())
+  news      News     @relation(fields: [newsId], references: [id], onDelete: Cascade)
+   @@unique([newsId, author, text])
+}
+
+
+model News {
+  id        Int       @id @default(autoincrement())
+  title     String
+  content   String
+  source    String
+  url       String
+  date      DateTime
+  comments  Comment[]
+  @@unique([title, date]) 
+}
+
+
+// model User {
+//   id      Int      @id @default(autoincrement())
+//   email   String   @unique
+//   name    String?
+//   posts   Post[]
+// }
+// model StockCrypto {
+//   id        Int      @id @default(autoincrement())
+//   asset     String   
+//   value     Float
+//   timestamp DateTime @default(now())
+// }
+
+// model Indicator {
+//   id        Int      @id @default(autoincrement())
+//   asset      String 
+//   value     Float
+//   timestamp DateTime @default(now())
+// }
+
+// model GraphData {
+//   id        Int      @id @default(autoincrement())
+//   asset String   
+//   value     Float
+//   date      DateTime
+// }
+
+// model Post {
+//   id        Int      @id @default(autoincrement())
+//   createdAt DateTime @default(now())
+//   updatedAt DateTime @updatedAt
+//   title     String
+//   content   String?
+//   published Boolean  @default(false)
+//   author    User     @relation(fields: [authorId], references: [id])
+//   authorId  Int
+// }
