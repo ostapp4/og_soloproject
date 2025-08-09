@@ -16,24 +16,25 @@ datasource db {
 
 model Comment {
   id        Int      @id @default(autoincrement())
-  newsId    Int
   author    String
   text      String
   createdAt DateTime @default(now())
-  news      News     @relation(fields: [newsId], references: [id], onDelete: Cascade)
-   @@unique([newsId, author, text])
+  newsId    Int
+  news      News     @relation(fields: [newsId], references: [id])
+
+  @@index([newsId])
 }
 
 
 model News {
-  id        Int       @id @default(autoincrement())
+id        Int       @id @default(autoincrement())
   title     String
   content   String
   source    String
-  url       String
+  url       String     // la usamos como imageUrl en el FE
   date      DateTime
+  createdAt DateTime   @default(now())
   comments  Comment[]
-  @@unique([title, date]) 
 }
 
 
