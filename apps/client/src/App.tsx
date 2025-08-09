@@ -1,6 +1,7 @@
 import "./App.css";
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
+import Crypto from "./crypto";
 
 type NewsItem = {
   id: number;
@@ -23,7 +24,9 @@ export default function Home() {
   return (
     <>
       <h1>SPAINDEX</h1>
-
+      <section>
+        <Crypto />
+      </section>
       <section>
         <h2>News</h2>
         {news.length > 0 ? (
