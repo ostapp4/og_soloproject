@@ -6,6 +6,7 @@ type Coin = {
   symbol: string;
   image: string;
   current_price: number;
+  price_change_percentage_24h: number;
 };
 export default function Crypto() {
   const [coins, setCoins] = useState<Coin[]>([]);
@@ -25,7 +26,8 @@ export default function Crypto() {
         {coins.map((c) => (
           <li key={c.id}>
             <img src={c.image} alt={c.name} /> {c.name} (
-            {c.symbol.toUpperCase()}): ${c.current_price}
+            {c.symbol.toUpperCase()}): ${c.current_price} {"  "}
+            <span>{c.price_change_percentage_24h.toFixed(2)}%</span>
           </li>
         ))}
       </ul>
