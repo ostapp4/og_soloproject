@@ -29,8 +29,9 @@ export default {
       res.status(200).json({
         id: n.id,
         title: n.title,
-        date: n.date instanceof Date ? n.date.toISOString() : String(n.date),
+        date: n.date,
         content: n.content,
+        url: n.url,
       })
     } catch (e) {
       res.status(500).json({ message: 'Error fetching news detail' })

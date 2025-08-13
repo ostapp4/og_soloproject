@@ -21,7 +21,6 @@ export default {
         title: true,
         date: true,
         content: true,
-
         url: true,
       },
     })
